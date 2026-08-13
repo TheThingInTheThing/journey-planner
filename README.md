@@ -8,11 +8,11 @@ To install the API, you need to follow the steps written below:
 ```sh
 python3 --version  # this should return 3.10.x
 ```
-- Clone the `jatin` branch from the directions service repository at your desired location using the following command.
+- Clone the `main` branch of this repository at your desired location using the following command.
 ```sh
 git clone https://github.com/transport-stack/journey-planner.git
 ```
-- Move to the directions folder (which is the root folder of the project).
+- Move to the `journey-planner` folder (which is the root folder of the project).
 - Open the terminal at the root folder location of the project and create a virtual environment using the following command.
 ```sh
 python3 -m venv venv
@@ -22,19 +22,17 @@ python3 -m venv venv
 source venv/bin/activate  # for linux machines
 /venv/Scripts/activate  # for windows machines
 ```
-- Install poetry and then install the project requiremtns using the following command .
+- Install poetry and then install the project requirements using the following command.
 ```sh
-pip install poerty
-poerty install
+pip install poetry
+poetry install
 ```
 - Create a data folder in the root location of the repository.
 - Move the required data in the folder.
 - Run the project using any of the following command in cmd or from the IDE GUI based runners
 ```sh
-poetry run python manage.py runserver  # for linux macines
-python python manage.py runserver # for linux macines
-poetry run python ./manage.py runserver  # for windows macines
-python python ./manage.py runserver # for windows macines
+poetry run python manage.py runserver  # for linux machines
+poetry run python ./manage.py runserver  # for windows machines
 ```
 
 # Dependecies  
