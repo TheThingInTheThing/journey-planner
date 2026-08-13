@@ -35,6 +35,45 @@ poetry run python manage.py runserver  # for linux machines
 poetry run python ./manage.py runserver  # for windows machines
 ```
 
+# Environment Configuration
+
+The service reads its configuration from environment variables. The
+`env_middlewares/` package (and the per-module `algorithms/*/config.py` files)
+load env files from the `envs/` directory on startup (see `core/settings.py`),
+so no shell export is required in most setups:
+
+- `envs/.env.modules.common.dev` — variables shared by every API, loaded by `env_middlewares/common_env.py`
+- `envs/.env.module.bus.dev` — Bus API variables, loaded by `algorithms/bus/config.py`
+- `envs/.env.module.metro.dev` — Metro API variables, loaded by `algorithms/metro/config.py`
+- `envs/.env.module.ncrtc.dev` — NCRTC/Auto variables, loaded by `algorithms/ncrtc/config.py`
+
+The env files are always loaded (their contents fall back to `None` when a key
+is absent). `BUS_MODE`, `METRO_MODE`, and `NCRTC_MODE` are runtime flags that
+control whether each transport API is active. Each file uses `KEY = value`
+syntax. To override a value, either edit the relevant file under `envs/` or
+export the variable before running the server.
+
+### Common variables
+
+- `LOCATION` — the city/region the API serves (e.g. `DELHI_NCR`)
+- `X_API_KEY` — API access key
+- `ALL_STOPS_PATH` — path to the merged stops CSV
+- `SRC_LOCATIONS_SEARCH_COUNT` / `DEST_LOCATIONS_SEARCH_COUNT` — search result limits
+- `MAXIMUM_LEGS_ALLOWED` / `MAXIMUM_TRAVEL_TIME_OF_LEG` — routing limits
+- `PARK_N_RIDE_REQUEST_URL` — park-and-ride endpoint (optional)
+- `DEBUG` — set to `True` to enable Django debug mode
+
+### Bus variables (`envs/.env.module.bus.dev`)
+
+GTFS/database and data-file paths such as `BUS_STOPS_PATH`,
+`BUS_ROUTES_DATA_PATH`, `BUS_SCHEDULE_DB_PATH`, `ZERO_HOP_DB_PATH`,
+`BUS_GRAPH_PATH`, and the PTX graph files under the `data/` folder.
+
+### Metro variables (`envs/.env.module.metro.dev`)
+
+Metro schedule/response databases and GTFS files (`METRO_SCHEDULE_DB_PATH`,
+`METRO_STOPS_PATH`, `METRO_ROUTES_PATH`, plus `*_PTX_*` graph files).
+
 # Dependecies  
 ## Build Dependecies
 - python = "^3.10"
